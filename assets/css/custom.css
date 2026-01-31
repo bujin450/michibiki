@@ -1,0 +1,448 @@
+/* CSS Document */
+
+/* ===== 共通 ===== */
+:root{
+  --header-h: 108px;     /* 目安。実測に合わせて調整 */
+  --subnav-h: 56px;     /* DCサブナビ高さ */
+  --container: 1100px;  /* 目安 */
+}
+
+/* コンテナ幅の統一（必要なら） */
+.dc-subnav__inner{
+  max-width: var(--container);
+/*  margin: 0 auto;*/
+  padding: 0 24px;
+}
+
+/*追加、動作検証後使用*/
+.site-branding {
+    display: none;
+}
+html{
+  scroll-behavior: smooth;
+}
+:target{
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.is-dc :target{
+  scroll-margin-top: calc(var(--header-h) + var(--subnav-h) + 16px);
+}
+/*　//追加、動作検証後使用*/
+
+
+
+/* ロゴ共通 
+ロゴはトップで白、下層でクロに変更する*/
+
+.site-logo img{
+  transition: opacity .2s ease;
+}
+
+/* Top（暗背景）用ロゴ */
+.is-top:not(.is-scrolled) .site-logo img{
+  content: url("../img/logo-w.png");
+}
+
+/* 下層 or スクロール後（白背景） */
+.is-sub .site-logo img,
+.is-top.is-scrolled .site-logo img{
+  content: url("../img/logo-b.png");
+}
+
+
+/* ===== Topだけ：ヘッダーをヒーロー上に重ねる（必要に応じて） ===== */
+/* GeneratePressのクラス構造はサイト設定で変わるので、まずは緩めに当てる */
+.is-top .site-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent;
+}
+.is-top .site-header a,
+.is-top .site-header .main-navigation a{
+  color: #fff;
+}
+/* Top ヒーロー内：current含めて白 */
+.is-top:not(.is-scrolled)
+.main-navigation .main-nav ul li > a{
+  color: #fff;
+}
+/* Top：スクロール後（白背景）ではナビ文字を黒にする */
+.is-top.is-scrolled .site-header a,
+.is-top.is-scrolled .main-navigation a{
+  color: #111;
+}
+/* Top スクロール後：current含めて黒 */
+.is-top.is-scrolled
+.main-navigation .main-nav ul li > a{
+  color: #111;
+}
+
+/* ついでにホバー（必要なら） */
+.is-top.is-scrolled .main-navigation a:hover{
+  color: #000;
+}
+
+
+
+/* Topでヘッダーが重なった分、最初のセクションに余白を作る（ブロック側のclassと併用推奨） */
+.is-top .p-hero{
+  padding-top: calc(var(--header-h) + 24px);
+}
+
+/* ===== 下層：通常ヘッダー（白背景想定） ===== */
+.is-sub .site-header{
+  position: fixed;
+  background: #fff;
+  left: 0;
+  right: 0;
+  z-index: 90;
+}
+
+/* ===== DCサブナビ（タブ） ===== */
+.dc-subnav{
+  position: fixed;                 /* スクロール追従 */
+  top: var(--header-h);             /* ヘッダーがstickyの場合は調整が必要（後述） */
+  z-index: 40;
+  width: 100%;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.is-scrolled .dc-subnav{
+  background: rgba(255,255,255,0.98);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* メニューをタブ風に。スマホは横スクロール前提 */
+.dc-subnav__menu{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 10px 0;
+  margin: 0;
+}
+.dc-subnav__menu::-webkit-scrollbar{ display:none; }
+
+.dc-subnav__menu li{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.dc-subnav__menu a{
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #111;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(255,255,255,0.6);
+  white-space: nowrap;
+}
+
+.dc-subnav__menu .current-menu-item > a{
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* ===== ヘッダーが sticky の場合の調整 ===== */
+/*
+ * もしGeneratePress側でヘッダーを sticky にしているなら、
+ * サブナビを「ヘッダーの下」に固定したいはず。
+ * その場合、.dc-subnav の top を header高さ分に変更する。
+ *
+ * 例）ヘッダーがstickyのとき body に gp-sticky-header が付く等、環境次第なので
+ * 実機でクラスを確認してセレクタを調整。
+ */
+/*
+.gp-sticky-header .dc-subnav{
+  top: var(--header-h);
+}
+*/
+
+/* ===== NEWS（投稿本文）の読みやすさ（最低限） ===== */
+.single-post .entry-content{
+  line-height: 1.9;
+}
+
+/* PDFリンク/外部リンクをボタンにしたい場合のクラス */
+.a-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.12);
+  text-decoration: none;
+}
+
+/* ===== スマホ ===== */
+@media (max-width: 768px){
+  :root{
+    --header-h: 108px;
+    --subnav-h: 108px;
+  }
+
+  .dc-subnav__inner{
+    padding: 0 16px;
+  }
+
+  .dc-subnav__menu{
+    gap: 12px;
+    padding: 8px 0;
+	justify-content: start;
+  }
+
+  /* Topのヘッダー文字が白で読みにくい場合は背景を薄く */
+  .is-top .site-header{
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* ===== DC header area wrapper（必要なら余白など） ===== */
+.dc-headerarea{
+  width: 100%;
+}
+
+/* ===== ① Message bar ===== */
+.dc-message{
+  background: #0f4f7a; /* 仮：デザインに合わせて */
+  color: #fff;
+}
+.dc-message__inner{
+  max-width: var(--container, 1100px);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.dc-message__title{
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dc-message__lead{
+  opacity: .9;
+  font-size: 14px;
+}
+
+/* ===== ② Subnav：初期はメッセージの下（通常配置） ===== */
+.is-dc .dc-subnav{
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+}
+
+/* ①が消えたら ② をヘッダー直下に吸着（JSがクラス付与） */
+.is-dc.is-dc-subnav-fixed .dc-subnav{
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  z-index: 90;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* 固定化した時だけ、本文が潜らないようにする（衝突しにくいのは site-content） */
+.is-dc.is-dc-subnav-fixed .site-content{
+  padding-top: var(--subnav-h);
+}
+
+/* スマホ調整 */
+@media (max-width: 768px){
+  .dc-message__inner{
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+}
+/* DC header area */
+.dc-headerarea{
+  margin: 0;
+}
+
+/* ① message */
+.dc-message{
+  background: #0f4f7a; /* 仮 */
+  color: #fff;
+}
+.dc-message__inner{
+  max-width: var(--container, 1100px);
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.dc-message__title{
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dc-message__lead{
+  opacity: .9;
+  font-size: 14px;
+}
+
+/* ② subnav: sticky */
+.dc-subnav{
+  position: sticky;
+  top: var(--header-h); /* 固定ヘッダーの高さ分 */
+  z-index: 90;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.dc-subnav__inner{
+  max-width: var(--container, 1100px);
+  margin: 0 auto;
+  padding: 10px 24px;
+}
+
+.dc-subnav__wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center; /* PC中央 */
+  gap: 18px;
+}
+
+.dc-subnav__brand{
+  font-weight: 700;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+/* tab list */
+.dc-subnav__menu{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+}
+.dc-subnav__menu::-webkit-scrollbar{ display:none; }
+
+.dc-subnav__menu li{ list-style: none; flex: 0 0 auto; }
+
+.dc-subnav__menu a{
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.15);
+  text-decoration: none;
+  color: #111;
+  background: rgba(255,255,255,0.85);
+  white-space: nowrap;
+}
+
+/* ページ内リンクの被り回避 */
+:target{
+  scroll-margin-top: calc(var(--header-h) + var(--subnav-h) + 16px);
+}
+
+/* SPは左寄せ */
+@media (max-width: 768px){
+  .dc-message__inner{ padding: 14px 16px; flex-wrap: wrap; }
+  .dc-subnav__inner{ padding: 8px 16px; }
+  .dc-subnav__wrap{ justify-content: flex-start; }
+}
+
+
+/* ②サブナビ：初期は通常配置（fixedの名残を潰す） */
+.is-dc .dc-subnav{
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: 20;
+}
+
+/* ①が上に抜けたら、②だけヘッダー直下に吸着 */
+body.is-dc.is-dc-subnav-fixed .dc-subnav{
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  z-index: 90;
+}
+
+/* ブランド＋タブのレイアウト */
+.dc-subnav__wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center; /* PCは中央 */
+  gap: 18px;
+  padding: 10px 0;
+}
+
+.dc-subnav__brand{
+  font-weight: 700;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  display: none;
+}
+/*スクロールしたら表示*/
+.is-scrolled .dc-subnav__brand {
+    display: block;
+}
+
+/* タブ側は横スクロール */
+.dc-subnav__menu{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+}
+.dc-subnav__menu::-webkit-scrollbar{ display:none; }
+
+.dc-subnav__item{ list-style:none; flex: 0 0 auto; }
+
+.dc-subnav__menu a{
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.15);
+  text-decoration: none;
+  color: #111;
+  background: rgba(255,255,255,0.8);
+  white-space: nowrap;
+}
+
+/* 固定化したときに本文が潜らないように */
+.is-dc.is-dc-subnav-fixed .site-content{
+  padding-top: var(--subnav-h);
+}
+
+/* SPは左寄せ */
+@media (max-width: 768px){
+  .dc-subnav__wrap{ justify-content: flex-start; padding: 8px 0; }
+}
+
+.page-id-24 .site-content {
+    display: initial;
+}

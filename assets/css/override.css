@@ -1,0 +1,20 @@
+/* CSS Document */
+
+.home .main-navigation, 
+.home .main-navigation ul ul {
+    background-color: transparent;
+}
+/*mian.min.css override */
+.home.separate-containers .inside-article,
+.home.separate-containers .site-main{
+	padding-top: 0;
+}
+.home .entry-header {
+	display: none;
+}
+.home .entry-content:not(:first-child){
+	margin-top: 0;
+}
+.separate-containers .site-main {
+    margin: 0px;
+}
